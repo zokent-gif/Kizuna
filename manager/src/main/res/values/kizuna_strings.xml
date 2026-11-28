@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kizuna_accessibility_label" translatable="false">Kizuna: автосопряжение</string>
+    <string name="kizuna_accessibility_description" translatable="false">Считывает код сопряжения в настройках отладки по Wi-Fi и вводит его автоматически. Остальные данные на экране не используются.</string>
+</resources>
