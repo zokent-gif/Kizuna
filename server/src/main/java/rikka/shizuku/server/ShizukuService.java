@@ -326,9 +326,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
                 int deviceId = 0;//Context.DEVICE_ID_DEFAULT
                 if (allowed) {
-                    PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId);
+                    try { PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }
                 } else {
-                    PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    try { PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }
                 }
             }
         }
@@ -401,9 +401,9 @@ public class ShizukuService extends Service<ShizukuUserServiceManager, ShizukuCl
 
                 int deviceId = 0;//Context.DEVICE_ID_DEFAULT
                 if (allowed) {
-                    PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId);
+                    try { PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }
                 } else {
-                    PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId);
+                    try { PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }
                 }
 
                 // TODO kill user service using
