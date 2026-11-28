@@ -97,8 +97,9 @@ class AdbPairingService : Service() {
             }
             "auto_code" -> {
     val autoCode = intent.getStringExtra("code") ?: ""
-    if (lastPort > 0 && autoCode.length == 6) {
-        onInput(autoCode, lastPort)
+    val usePort = if (intent.getIntExtra("port", -1) > 0) intent.getIntExtra("port", -1) else lastPort
+if (usePort > 0 && autoCode.length == 6) {
+    onInput(autoCode, usePort)
     } else {
         return START_NOT_STICKY
     }
