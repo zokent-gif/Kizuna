@@ -50,10 +50,12 @@ class AdbPairingService : Service() {
     }
 
     private var adbMdns: AdbMdns? = null
+    private var lastPort = -1
 
     private val observer = Observer<Int> { port ->
         Log.i(tag, "Pairing service port: $port")
         if (port <= 0) return@Observer
+        lastPort = port
 
         // Since the service could be killed before user finishing input,
         // we need to put the port into Intent
@@ -92,6 +94,14 @@ class AdbPairingService : Service() {
                 } else {
                     onStart()
                 }
+            }
+            "auto_code" -> {
+    val autoCode = intent.getStringExtra("code") ?: ""
+    if (lastPort > 0 && autoCode.length == 6) {
+        onInput(autoCode, lastPort)
+    } else {
+        return START_NOT_STICKY
+    }
             }
             stopAction -> {
                 stopForeground(STOP_FOREGROUND_REMOVE)
