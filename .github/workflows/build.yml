@@ -17,10 +17,13 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - name: Install CMake
-        run: yes | sdkmanager --licenses >/dev/null; sdkmanager "cmake;3.31.6"
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "cmake;3.31.6"
       - name: Build
         run: ./gradlew :manager:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: kizuna-debug
-          path: out/apk/**/*.apk
+          path: "**/build/outputs/apk/**/*.apk"
