@@ -7,11 +7,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Find old names
+      - name: Find
         run: |
-          grep -rn "moe.shizuku.privileged.api" . --exclude-dir=.git | head -80
-          echo ------
-          grep -rn "moe.shizuku.manager.permission" . --exclude-dir=.git | head -80
-          echo ------
-          grep -rln "Shizuku" manager/src/main/res/values/strings.xml
-          grep -n "app_name" manager/src/main/res/values/strings.xml
+          grep -rniE "privileged|MANAGER_APPLICATION_ID|manager\.permission" . --include=*.java --include=*.kt --include=*.cpp --include=*.h --include=*.gradle --exclude-dir=.git | grep -v "^./.github" | head -60
