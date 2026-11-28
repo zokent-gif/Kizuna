@@ -61,6 +61,7 @@ class AdbDialogFragment : DialogFragment() {
     private fun onDialogShow(dialog: AlertDialog) {
         adbMdns.start()
         val context = dialog.context
+        android.widget.Toast.makeText(context, if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) "Право WRITE_SECURE_SETTINGS есть" else "Права WRITE_SECURE_SETTINGS нет", android.widget.Toast.LENGTH_LONG).show()
         if (context.checkSelfPermission(WRITE_SECURE_SETTINGS) == PackageManager.PERMISSION_GRANTED) {
             val cr = context.contentResolver
             Settings.Global.putInt(cr, "adb_wifi_enabled", 1)
