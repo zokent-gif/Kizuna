@@ -1,0 +1,22 @@
+name: Patch server
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          F=server/src/main/java/rikka/shizuku/server/ShizukuService.java
+          sed -i 's|PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId);|try { PermissionManagerApis.grantRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }|' $F
+          sed -i 's|PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId);|try { PermissionManagerApis.revokeRuntimePermission(packageName, PERMISSION, userId); } catch (Throwable ignored) { }|' $F
+          grep -c "catch (Throwable ignored)" $F
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Guard runtime permission calls" || echo nothing
+          git push
